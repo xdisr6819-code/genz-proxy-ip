@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0814">
+<meta name="description" content="Genz Proxy IP Lookup — ตรวจสอบ IP, ตำแหน่งโดยประมาณ, ISP และข้อมูลเครือข่าย">
+<title>Genz Proxy IP Lookup</title>
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#11101c;--panel2:#171426;--line:#2b2440;--text:#f5f1ff;--muted:#a69bbd;--purple:#9b5cff;--pink:#d45cff;--green:#54dda0;--red:#ff718e;--yellow:#f4c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38205c 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1080px;width:calc(100% - 34px);margin:auto;padding:25px 0 45px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:52px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.3px}.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:21px;box-shadow:0 8px 30px #a855f744}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}.online{font-size:11px;color:var(--green);border:1px solid #28543d;background:#102219;padding:7px 11px;border-radius:99px}
+.hero{text-align:center;margin-bottom:25px}.eyebrow{font-size:11px;color:#c69aff;font-weight:800;letter-spacing:2.6px}.hero h1{font-size:clamp(31px,6vw,49px);letter-spacing:-1.8px;line-height:1.12;margin:12px 0}.hero h1 span{background:linear-gradient(90deg,#c49aff,#ed9cff);color:transparent;background-clip:text}.hero p{max-width:650px;margin:auto;color:var(--muted);font-size:14px;line-height:1.8}
+.search{border:1px solid var(--line);border-radius:20px;padding:17px;background:linear-gradient(180deg,#171326,#100e19);box-shadow:0 20px 70px #0007}.searchrow{display:flex;gap:10px}.search input{flex:1;min-width:0;background:#0b0912;border:1px solid #3b3152;color:var(--text);border-radius:12px;padding:15px 16px;outline:none}.search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}.primary{border:0;border-radius:12px;padding:0 21px;color:white;font-weight:800;background:linear-gradient(110deg,#783be0,#c04fe6);min-height:49px;white-space:nowrap}.primary:disabled{opacity:.6;cursor:wait}.secondary{border:1px solid #403455;background:#211a31;color:#e9dcff;border-radius:10px;padding:9px 12px;font-size:12px}.searchfoot{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}.muted{color:var(--muted);font-size:12px}.message{min-height:19px;margin:11px 3px 0;color:var(--muted);font-size:12px}.message.error{color:var(--red)}
+.panel{margin-top:20px;border:1px solid var(--line);background:#100e19;border-radius:18px;overflow:hidden;display:none}.panel.show{display:block}.summary{padding:19px 20px;background:linear-gradient(110deg,#1c1530,#151122);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.sumlabel{font-size:11px;color:var(--muted);letter-spacing:1.4px}.ipline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:5px}.ipline strong{font-size:clamp(20px,4vw,27px);color:#dfc5ff;overflow-wrap:anywhere}.pill{font-size:10px;padding:5px 9px;border-radius:99px;background:#2b2140;color:#d9c0ff;border:1px solid #4a356c}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:5px;padding:11px 15px;border-bottom:1px solid var(--line);overflow:auto}.tab{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px;font-size:12px;white-space:nowrap}.tab.active{background:#2a1d40;color:#e4caff}
+.content{padding:17px}.tabpage{display:none}.tabpage.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{background:#171421;border:1px solid #2b253b;border-radius:13px;padding:14px;min-width:0}.field .k{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px}.field .v{font-size:14px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.field .s{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.wide{grid-column:1/-1}.empty{border:1px dashed #4b3b65;border-radius:12px;padding:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.maplink{display:inline-flex;margin-top:12px;color:#d8b7ff;text-decoration:none;font-size:12px}.maplink:hover{text-decoration:underline}
+.raw{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.raw summary{cursor:pointer;color:#c8b5e7;font-size:12px}.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#090811;border:1px solid var(--line);padding:13px;border-radius:10px;color:#c7b9dc;font-size:11px;max-height:330px;overflow:auto}
+.history{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:#100e19;padding:16px;display:none}.history.show{display:block}.historyhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.history h3{font-size:14px;margin:0}.historylist{display:grid;gap:7px}.historyitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#171421;border:1px solid #2b253b;border-radius:10px;padding:9px 11px}.historyitem button{border:0;background:none;color:#d9c0ff;text-align:left;overflow-wrap:anywhere}.historyitem small{color:var(--muted);font-size:10px;white-space:nowrap}
+.note{margin-top:18px;border:1px solid #3b2c55;background:#171126;border-radius:13px;padding:13px 15px;color:#c9bddb;font-size:11px;line-height:1.8}.note strong{color:#e4d4ff}footer{text-align:center;color:#756c88;font-size:10px;line-height:1.9;margin-top:28px}.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:620px){.shell{width:calc(100% - 22px);padding-top:18px}header{margin-bottom:39px}.search{padding:12px}.searchrow{flex-direction:column}.primary{width:100%}.summary{padding:15px}.content{padding:12px}.grid{gap:8px}.field{padding:12px}.field .v{font-size:12px}.tabs{padding:8px}.tab{padding:9px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="logo">G</div><div>GENZ PROXY<small>IP LOOKUP TOOL</small></div></div>
+  <div class="online">● SYSTEM ONLINE</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">NETWORK INTELLIGENCE</div>
+  <h1>Genz Proxy <span>IP Lookup</span></h1>
+  <p>เครื่องมือตรวจสอบ IP Address พร้อมข้อมูลตำแหน่งโดยประมาณ ผู้ให้บริการอินเทอร์เน็ต และรายละเอียดเครือข่าย</p>
+</section>
+<section class="search">
+  <form id="form">
+    <div class="searchrow"><input id="ip" autocomplete="off" spellcheck="false" placeholder="กรอก IPv4 หรือ IPv6 เช่น 8.8.8.8"><button class="primary" id="searchBtn">ค้นหา IP</button></div>
+  </form>
+  <div class="searchfoot"><button class="secondary" id="myBtn" type="button">⌖ ตรวจสอบ IP ของฉัน</button><button class="secondary" id="clearBtn" type="button">ล้างช่องค้นหา</button><span class="muted">รองรับ IPv4 / IPv6</span></div>
+  <div class="message" id="message" aria-live="polite">พร้อมใช้งาน · ค้นหา IP ได้ทันที</div>
+</section>
+<section class="panel" id="panel">
+  <div class="summary">
+    <div><div class="sumlabel">IP ADDRESS</div><div class="ipline"><strong id="mainIp">—</strong><span class="pill" id="ipType">IP</span></div></div>
+    <div class="actions"><button class="secondary" id="copyIp">คัดลอก IP</button><button class="secondary" id="copyAll">คัดลอกรายงาน</button></div>
+  </div>
+  <nav class="tabs" aria-label="ผลการตรวจสอบ">
+    <button class="tab active" data-tab="overview">ภาพรวม</button><button class="tab" data-tab="location">ตำแหน่ง</button><button class="tab" data-tab="network">เครือข่าย</button>
+  </nav>
+  <div class="content">
+    <div class="tabpage active" id="overview"><div class="grid" id="overviewGrid"></div></div>
+    <div class="tabpage" id="location"><div class="grid" id="locationGrid"></div><a class="maplink" id="mapLink" target="_blank" rel="noopener">เปิดพิกัดในแผนที่ ↗</a></div>
+    <div class="tabpage" id="network"><div class="grid" id="networkGrid"></div></div>
+    <details class="raw"><summary>ดูข้อมูล JSON จาก API</summary><pre id="json"></pre></details>
+  </div>
+</section>
+<section class="history" id="history"><div class="historyhead"><h3>ประวัติการค้นหาล่าสุด</h3><button class="secondary" id="clearHistory">ล้างประวัติ</button></div><div class="historylist" id="historyList"></div></section>
+<div class="note"><strong>ข้อควรรู้:</strong> ตำแหน่ง IP เป็นเพียงค่าประมาณ ไม่ใช่ GPS หรือที่อยู่บ้าน และอาจคลาดเคลื่อนได้ IP ภายในเครือข่าย เช่น 10.x.x.x, 172.16–31.x.x และ 192.168.x.x ไม่สามารถค้นหาตำแหน่งสาธารณะได้ การค้นหาจะส่ง IP ไปยัง API ภายนอก ipwho.is</div>
+<footer>© <span id="year"></span> Genz Proxy IP Lookup · Data provided by <a href="https://ipwho.is/" target="_blank" rel="noopener" style="color:#bda0e8">ipwho.is</a><br>ข้อมูลใช้เพื่อการตรวจสอบเครือข่ายอย่างเหมาะสม · ไม่บันทึกข้อมูล IP ลงเซิร์ฟเวอร์ของเว็บไซต์</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let latest=null;
+const HISTORY_KEY='genz_ip_lookup_history_v1';
+$('year').textContent=new Date().getFullYear();
+function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function val(v){return v===null||v===undefined||v===''?'ไม่พบข้อมูล':String(v);}
+function field(k,v,s=''){return `<div class="field"><div class="k">${esc(k)}</div><div class="v">${esc(val(v))}</div>${s?`<div class="s">${esc(s)}</div>`:''}</div>`;}
+function privateIP(ip){const p=ip.split('.').map(Number);if(p.length===4&&p.every(n=>Number.isInteger(n)&&n>=0&&n<=255)){return p[0]===10||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||p[0]===127||p[0]===0||(p[0]===169&&p[1]===254);}const x=ip.toLowerCase();return x==='::1'||x==='::'||x.startsWith('fc')||x.startsWith('fd')||x.startsWith('fe80:');}
+function setMessage(t,error=false){$('message').textContent=t;$('message').className='message'+(error?' error':'');}
+function loading(on){$('searchBtn').disabled=on;$('myBtn').disabled=on;$('searchBtn').innerHTML=on?'<span class="spinner"></span>กำลังค้นหา':'ค้นหา IP';}
+function addHistory(ip){let h=[];try{h=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{}h=[ip,...h.filter(x=>x!==ip)].slice(0,7);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(h))}catch{}renderHistory();}
+function renderHistory(){let h=[];try{h=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{}$('history').classList.toggle('show',h.length>0);$('historyList').innerHTML=h.map(ip=>`<div class="historyitem"><button data-ip="${esc(ip)}">${esc(ip)}</button><small>ค้นหาซ้ำ ↗</small></div>`).join('');}
+function setGrid(id,items){$(id).innerHTML=items.map(x=>field(...x)).join('');}
+function render(d){
+ latest=d;$('panel').classList.add('show');$('mainIp').textContent=d.ip||'—';$('ipType').textContent=d.type||'IP';
+ const c=d.connection||{},t=d.timezone||{},flag=d.flag?.emoji||'';
+ setGrid('overviewGrid',[
+  ['ประเทศ',`${flag} ${d.country||'ไม่พบข้อมูล'}`,d.country_code||''],
+  ['เมือง / ภูมิภาค',[d.city,d.region].filter(Boolean).join(', ')],
+  ['ISP',c.isp],['ASN',c.asn?'AS'+c.asn:'ไม่พบข้อมูล'],
+  ['ประเภท IP',d.type],['เขตเวลา',t.id||t.utc],
+  ['ทวีป',d.continent],['รหัสไปรษณีย์',d.postal]
+ ]);
+ setGrid('locationGrid',[
+  ['ประเทศ',`${flag} ${d.country||'ไม่พบข้อมูล'}`],['ภูมิภาค',d.region],
+  ['เมือง',d.city],['เมืองหลวง',d.capital],
+  ['พิกัดละติจูด',Number.isFinite(d.latitude)?d.latitude:'ไม่พบข้อมูล'],
+  ['พิกัดลองจิจูด',Number.isFinite(d.longitude)?d.longitude:'ไม่พบข้อมูล'],
+  ['เขตเวลา',t.id],['เวลาท้องถิ่น',t.current_time]
+ ]);
+ setGrid('networkGrid',[
+  ['ผู้ให้บริการ ISP',c.isp],['องค์กร',c.org],['ASN',c.asn?'AS'+c.asn:'ไม่พบข้อมูล'],
+  ['โดเมน',c.domain],['ประเภทการเชื่อมต่อ',c.connection_type],
+  ['รหัสประเทศ',d.country_code],['ทวีป',d.continent],['IP Address',d.ip]
+ ]);
+ if(Number.isFinite(d.latitude)&&Number.isFinite(d.longitude)){
+  $('mapLink').href=`https://www.google.com/maps?q=${encodeURIComponent(d.latitude+','+d.longitude)}`;
+  $('mapLink').style.display='inline-flex';
+ }else{$('mapLink').style.display='none';}
+ $('json').textContent=JSON.stringify(d,null,2);
+ addHistory(d.ip);
+}
+async function lookup(ip=''){
+ ip=ip.trim();
+ if(ip&&privateIP(ip)){setMessage('IP นี้เป็น Private / Local IP จึงไม่มีข้อมูลตำแหน่งสาธารณะ',true);$('panel').classList.remove('show');return;}
+ loading(true);setMessage('กำลังเชื่อมต่อฐานข้อมูล IP...');$('panel').classList.remove('show');
+ try{
+  const url=ip?`https://ipwho.is/${encodeURIComponent(ip)}`:'https://ipwho.is/';
+  const res=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+  if(res.status===429)throw new Error('มีการเรียกใช้งาน API มากเกินไป กรุณารอสักครู่แล้วลองใหม่');
+  if(!res.ok)throw new Error(`เซิร์ฟเวอร์ตอบกลับ ${res.status}`);
+  const data=await res.json();
+  if(!data.success)throw new Error(data.message||'ไม่พบข้อมูล IP นี้');
+  render(data);$('ip').value=data.ip||ip;setMessage('ตรวจสอบสำเร็จ · ข้อมูลตำแหน่งเป็นค่าประมาณ');
+ }catch(e){setMessage('ไม่สามารถตรวจสอบได้: '+(e.message||'เกิดข้อผิดพลาด'),true);}
+ finally{loading(false);}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();lookup($('ip').value);});
+$('myBtn').addEventListener('click',()=>{$('ip').value='';lookup('');});
+$('clearBtn').addEventListener('click',()=>{$('ip').value='';$('ip').focus();setMessage('ล้างช่องค้นหาแล้ว');});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+}));
+$('copyIp').addEventListener('click',async()=>{if(!latest)return;try{await navigator.clipboard.writeText(latest.ip);setMessage('คัดลอก IP แล้ว');}catch{setMessage('ไม่สามารถคัดลอกได้ในเบราว์เซอร์นี้',true);}});
+$('copyAll').addEventListener('click',async()=>{if(!latest)return;try{await navigator.clipboard.writeText(JSON.stringify(latest,null,2));setMessage('คัดลอกรายงาน JSON แล้ว');}catch{setMessage('ไม่สามารถคัดลอกได้ในเบราว์เซอร์นี้',true);}});
+$('historyList').addEventListener('click',e=>{const b=e.target.closest('button[data-ip]');if(b){$('ip').value=b.dataset.ip;lookup(b.dataset.ip);}});
+$('clearHistory').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY)}catch{}renderHistory();setMessage('ล้างประวัติแล้ว');});
+renderHistory();
+</script>
+</body>
+</html>
